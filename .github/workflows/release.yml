@@ -1,0 +1,57 @@
+name: Build & Draft Windows Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run typecheck, build, and automated tests
+        run: |
+          npm test
+          node --check src/desktop/renderer/app.js
+          node --check src/desktop/renderer/jarvis-core.js
+
+      - name: Build Windows NSIS installer
+        env:
+          # Optional code signing secrets (add in GitHub Repo Settings -> Secrets -> Actions)
+          CSC_LINK: ${{ secrets.CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+        run: npm run build:win
+
+      - name: Generate SHA-256 checksums
+        shell: pwsh
+        run: |
+          $exe = "release/JARVIS AI Setup.exe"
+          $hash = (Get-FileHash -Algorithm SHA256 $exe).Hash.ToLower()
+          "$hash  JARVIS AI Setup.exe" | Set-Content -Path "release/SHA256SUMS.txt" -Encoding ascii
+
+      - name: Create Draft GitHub Release (requires manual approval before publishing)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          prerelease: false
+          generate_release_notes: true
+          files: |
+            release/JARVIS AI Setup.exe
+            release/SHA256SUMS.txt

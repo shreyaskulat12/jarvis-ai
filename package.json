@@ -1,0 +1,49 @@
+{
+  "name": "jarvis-v3",
+  "version": "6.0.0",
+  "description": "JARVIS AI V6.0 - Free BYOK Autonomous Windows Desktop Computer Operator (MCP-First)",
+  "license": "MIT",
+  "author": "JARVIS AI Contributors",
+  "type": "module",
+  "main": "dist/src/desktop/main.js",
+  "bin": {
+    "jarvis": "dist/src/cli/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "watch": "tsc -w -p tsconfig.json",
+    "start": "npm run build && electron .",
+    "start:desktop": "electron .",
+    "start:cli": "npm run build && node dist/src/cli/index.js",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build:icon": "node scripts/generate-icon.mjs",
+    "pack:win": "npm run build && electron-builder --win --dir",
+    "build:win": "npm run build && electron-builder --win nsis",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "@google/genai": "^3.12.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "mammoth": "^1.13.1",
+    "msedge-tts": "^2.1.1",
+    "openai": "^7.80.0",
+    "pdf-parse": "^2.4.5",
+    "playwright-core": "^1.66.1",
+    "sql.js": "^1.13.0",
+    "systeminformation": "^6.2.1",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/sql.js": "^1.4.9",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "typescript": "^5.9.3"
+  }
+}

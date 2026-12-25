@@ -1,0 +1,315 @@
+{
+  "schemaVersion": "3.0.0",
+  "servers": [
+    {
+      "id": "windows",
+      "name": "Windows Automation MCP",
+      "description": "System info, CPU/RAM/battery monitoring, allowlisted app launch/close, supported read-only settings, and approval-gated commands.",
+      "category": "windows",
+      "transport": "stdio",
+      "command": "node",
+      "args": [
+        "dist/src/servers/windows-server.js"
+      ],
+      "cwd": ".",
+      "env": {},
+      "builtIn": true,
+      "enabled": true,
+      "trustStatus": "trusted",
+      "permissionLevel": "standard",
+      "maxAllowedRisk": "high",
+      "auth": {
+        "type": "none",
+        "required": false
+      },
+      "allowedTools": [
+        "*"
+      ],
+      "deniedTools": [],
+      "healthCheckIntervalMs": 30000,
+      "autoReconnect": true,
+      "lastConnectedAt": "2026-12-25T09:03:09.257Z",
+      "trustedAt": "2026-12-22T00:00:00.000Z",
+      "trustedBy": "built-in-manifest"
+    },
+    {
+      "id": "files",
+      "name": "Files & Documents MCP",
+      "description": "Sandboxed file search, reading, creation, folders, rename, move, copy, directory organization, and text summarization within approved roots.",
+      "category": "files",
+      "transport": "stdio",
+      "command": "node",
+      "args": [
+        "dist/src/servers/files-server.js"
+      ],
+      "cwd": ".",
+      "env": {},
+      "builtIn": true,
+      "enabled": true,
+      "trustStatus": "trusted",
+      "permissionLevel": "standard",
+      "maxAllowedRisk": "high",
+      "auth": {
+        "type": "none",
+        "required": false
+      },
+      "allowedTools": [
+        "*"
+      ],
+      "deniedTools": [],
+      "healthCheckIntervalMs": 30000,
+      "autoReconnect": true,
+      "lastConnectedAt": "2026-12-25T09:03:10.053Z",
+      "trustedAt": "2026-12-22T00:00:00.000Z",
+      "trustedBy": "built-in-manifest"
+    },
+    {
+      "id": "browser",
+      "name": "Browser & Web Research MCP",
+      "description": "Safe web search, URL fetch and text extraction, and authorized file downloads into approved roots. Never bypasses anti-bot gates or CAPTCHAs.",
+      "category": "browser",
+      "transport": "stdio",
+      "command": "node",
+      "args": [
+        "dist/src/servers/browser-server.js"
+      ],
+      "cwd": ".",
+      "env": {},
+      "builtIn": true,
+      "enabled": true,
+      "trustStatus": "trusted",
+      "permissionLevel": "restricted",
+      "maxAllowedRisk": "moderate",
+      "auth": {
+        "type": "none",
+        "required": false
+      },
+      "allowedTools": [
+        "*"
+      ],
+      "deniedTools": [],
+      "healthCheckIntervalMs": 45000,
+      "autoReconnect": true,
+      "lastConnectedAt": "2026-12-25T09:03:10.063Z",
+      "trustedAt": "2026-12-22T00:00:00.000Z",
+      "trustedBy": "built-in-manifest"
+    },
+    {
+      "id": "developer",
+      "name": "Developer & Git MCP",
+      "description": "Create programming projects, read source code, run approved scripts/tests, inspect dependencies, Git workflows, and optional GitHub API integration.",
+      "category": "developer",
+      "transport": "stdio",
+      "command": "node",
+      "args": [
+        "dist/src/servers/developer-server.js"
+      ],
+      "cwd": ".",
+      "env": {},
+      "builtIn": true,
+      "enabled": true,
+      "trustStatus": "trusted",
+      "permissionLevel": "standard",
+      "maxAllowedRisk": "high",
+      "auth": {
+        "type": "bearer_secret",
+        "secretName": "GITHUB_TOKEN",
+        "headerName": "Authorization",
+        "required": false
+      },
+      "allowedTools": [
+        "*"
+      ],
+      "deniedTools": [],
+      "healthCheckIntervalMs": 30000,
+      "autoReconnect": true,
+      "lastConnectedAt": "2026-12-25T09:03:09.352Z",
+      "trustedAt": "2026-12-22T00:00:00.000Z",
+      "trustedBy": "built-in-manifest"
+    },
+    {
+      "id": "memory",
+      "name": "Memory & Context MCP",
+      "description": "Persistent user-approved memories, preferences, project context, and experience search with secret-pattern blocking.",
+      "category": "memory",
+      "transport": "stdio",
+      "command": "node",
+      "args": [
+        "dist/src/servers/memory-server.js"
+      ],
+      "cwd": ".",
+      "env": {},
+      "builtIn": true,
+      "enabled": true,
+      "trustStatus": "trusted",
+      "permissionLevel": "standard",
+      "maxAllowedRisk": "moderate",
+      "auth": {
+        "type": "none",
+        "required": false
+      },
+      "allowedTools": [
+        "*"
+      ],
+      "deniedTools": [],
+      "healthCheckIntervalMs": 30000,
+      "autoReconnect": true,
+      "lastConnectedAt": "2026-12-25T09:03:09.022Z",
+      "trustedAt": "2026-12-22T00:00:00.000Z",
+      "trustedBy": "built-in-manifest"
+    },
+    {
+      "id": "database",
+      "name": "Database Analytics MCP",
+      "description": "Connect to authorized SQLite databases (pure WASM sql.js), inspect schemas, run validated queries, analyze datasets, and generate reports.",
+      "category": "database",
+      "transport": "stdio",
+      "command": "node",
+      "args": [
+        "dist/src/servers/database-server.js"
+      ],
+      "cwd": ".",
+      "env": {},
+      "builtIn": true,
+      "enabled": true,
+      "trustStatus": "trusted",
+      "permissionLevel": "standard",
+      "maxAllowedRisk": "high",
+      "auth": {
+        "type": "none",
+        "required": false
+      },
+      "allowedTools": [
+        "*"
+      ],
+      "deniedTools": [],
+      "healthCheckIntervalMs": 30000,
+      "autoReconnect": true,
+      "lastConnectedAt": "2026-12-25T09:03:09.085Z",
+      "trustedAt": "2026-12-22T00:00:00.000Z",
+      "trustedBy": "built-in-manifest"
+    },
+    {
+      "id": "screen",
+      "name": "Screen Awareness MCP",
+      "description": "On-demand desktop/active-window screenshot capture and offline Windows WinRT OCR text extraction for error diagnosis. Never records continuously.",
+      "category": "screen",
+      "transport": "stdio",
+      "command": "node",
+      "args": [
+        "dist/src/servers/screen-server.js"
+      ],
+      "cwd": ".",
+      "env": {},
+      "builtIn": true,
+      "enabled": true,
+      "trustStatus": "trusted",
+      "permissionLevel": "read_only",
+      "maxAllowedRisk": "low",
+      "auth": {
+        "type": "none",
+        "required": false
+      },
+      "allowedTools": [
+        "*"
+      ],
+      "deniedTools": [],
+      "healthCheckIntervalMs": 45000,
+      "autoReconnect": true,
+      "lastConnectedAt": "2026-12-25T09:03:09.276Z",
+      "trustedAt": "2026-12-22T00:00:00.000Z",
+      "trustedBy": "built-in-manifest"
+    },
+    {
+      "id": "terminal",
+      "name": "Terminal & Toolchain MCP",
+      "description": "Validated PowerShell, CMD, Python, Node.js, C/C++ (gcc/g++), pip, and npm execution with timeouts, output capture, and injection protection.",
+      "category": "terminal",
+      "transport": "stdio",
+      "command": "node",
+      "args": [
+        "dist/src/servers/terminal-server.js"
+      ],
+      "cwd": ".",
+      "env": {},
+      "builtIn": true,
+      "enabled": true,
+      "trustStatus": "trusted",
+      "permissionLevel": "standard",
+      "maxAllowedRisk": "high",
+      "auth": {
+        "type": "none",
+        "required": false
+      },
+      "allowedTools": [
+        "*"
+      ],
+      "deniedTools": [],
+      "healthCheckIntervalMs": 45000,
+      "autoReconnect": true,
+      "lastConnectedAt": "2026-12-25T09:03:09.379Z",
+      "trustedAt": "2026-12-22T00:00:00.000Z",
+      "trustedBy": "built-in-manifest"
+    },
+    {
+      "id": "email",
+      "name": "Email MCP (Setup Required)",
+      "description": "Template slot for a trusted external Email MCP server (Gmail/Outlook/IMAP) over Streamable HTTP or STDIO. Configure endpoint and secret, then approve trust to enable.",
+      "category": "email",
+      "transport": "streamable_http",
+      "url": "https://example.invalid/mcp/email",
+      "builtIn": false,
+      "enabled": false,
+      "trustStatus": "pending_review",
+      "permissionLevel": "read_only",
+      "maxAllowedRisk": "low",
+      "auth": {
+        "type": "bearer_secret",
+        "secretName": "EMAIL_MCP_TOKEN",
+        "headerName": "Authorization",
+        "required": true
+      },
+      "allowedTools": [
+        "*"
+      ],
+      "deniedTools": [],
+      "healthCheckIntervalMs": 60000,
+      "autoReconnect": false,
+      "lastConnectedAt": null,
+      "trustedAt": null,
+      "trustedBy": null,
+      "args": [],
+      "env": {}
+    },
+    {
+      "id": "calendar",
+      "name": "Calendar MCP (Setup Required)",
+      "description": "Template slot for a trusted external Calendar MCP server over Streamable HTTP or STDIO. Configure endpoint and secret, then approve trust to enable.",
+      "category": "calendar",
+      "transport": "streamable_http",
+      "url": "https://example.invalid/mcp/calendar",
+      "builtIn": false,
+      "enabled": false,
+      "trustStatus": "pending_review",
+      "permissionLevel": "read_only",
+      "maxAllowedRisk": "low",
+      "auth": {
+        "type": "bearer_secret",
+        "secretName": "CALENDAR_MCP_TOKEN",
+        "headerName": "Authorization",
+        "required": true
+      },
+      "allowedTools": [
+        "*"
+      ],
+      "deniedTools": [],
+      "healthCheckIntervalMs": 60000,
+      "autoReconnect": false,
+      "lastConnectedAt": null,
+      "trustedAt": null,
+      "trustedBy": null,
+      "args": [],
+      "env": {}
+    }
+  ]
+}

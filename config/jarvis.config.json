@@ -1,0 +1,141 @@
+{
+  "version": "6.0.0",
+  "assistantName": "JARVIS",
+  "userSalutation": "Sir",
+  "ai": {
+    "provider": "gemini",
+    "model": "gpt-4.1",
+    "availableModels": [
+      "gpt-4.1",
+      "gpt-4.1-mini",
+      "gpt-4.1-nano",
+      "o4-mini",
+      "gpt-5"
+    ],
+    "apiKeySecretName": "OPENAI_API_KEY",
+    "geminiModel": "gemini-3.5-flash-lite",
+    "geminiAvailableModels": [
+      "gemini-3.5-flash-lite",
+      "gemini-3.1-flash-lite",
+      "gemini-3.5-flash",
+      "gemini-3.6-flash",
+      "gemini-3.7-flash",
+      "gemini-3.8-flash"
+    ],
+    "geminiApiKeySecretName": "GEMINI_API_KEY",
+    "temperature": 0.2,
+    "maxToolIterations": 10,
+    "requestTimeoutMs": 60000,
+    "enableResponsesRemoteMcpPassThrough": false
+  },
+  "mcp": {
+    "autoConnectOnStartup": true,
+    "connectTimeoutMs": 15000,
+    "toolCallTimeoutMs": 30000,
+    "healthCheckIntervalMs": 30000,
+    "networkCheckIntervalMs": 20000,
+    "reconnect": {
+      "enabled": true,
+      "initialDelayMs": 2000,
+      "maxDelayMs": 60000,
+      "backoffMultiplier": 2,
+      "jitterRatio": 0.2,
+      "maxRetries": 5
+    },
+    "maxConcurrentToolCalls": 4
+  },
+  "security": {
+    "requireApprovalForModerate": false,
+    "requireApprovalForHigh": true,
+    "treatToolDescriptionsAsUntrusted": true,
+    "allowUnregisteredServers": false,
+    "approvedFileRoots": [
+      "./sandbox",
+      "${USER_HOME}/Desktop",
+      "${USER_HOME}/Documents",
+      "${USER_HOME}/Downloads"
+    ],
+    "approvedDevRoots": [
+      "./sandbox"
+    ],
+    "allowlistedApps": [
+      "notepad",
+      "calc",
+      "mspaint",
+      "explorer",
+      "code",
+      "wt",
+      "chrome",
+      "msedge",
+      "taskmgr",
+      "settings",
+      "antigravity",
+      "spotify",
+      "discord",
+      "whatsapp"
+    ],
+    "allowedCommandPrefixes": [
+      "Get-Date",
+      "Get-Process",
+      "Get-Service",
+      "Get-Disk",
+      "Get-Volume",
+      "Get-ComputerInfo",
+      "whoami",
+      "hostname",
+      "ipconfig",
+      "node --version",
+      "npm --version",
+      "python --version",
+      "git --version"
+    ]
+  },
+  "voice": {
+    "wakeWord": "jarvis",
+    "autoStartWakeWord": true,
+    "micSensitivity": "normal",
+    "wakeWords": [
+      "hey jarvis",
+      "hi jarvis",
+      "ok jarvis",
+      "hello jarvis",
+      "jarvis",
+      "jarvish",
+      "jarvice",
+      "javis",
+      "हे जार्विस",
+      "हे जारविस",
+      "है जार्विस",
+      "हेय जार्विस",
+      "हाय जार्विस",
+      "हेलो जार्विस",
+      "जार्विस",
+      "जारविस",
+      "जारविश",
+      "जाविस",
+      "ज्यारवीश",
+      "ज्यार्विस",
+      "जर्वीश",
+      "जर्विस",
+      "जरविस"
+    ],
+    "language": "en-IN",
+    "replyLanguage": "en",
+    "transcriptionModel": "gpt-4o-mini-transcribe",
+    "ttsVoice": "auto",
+    "ttsEnabled": true,
+    "ttsRate": 1,
+    "ttsPitch": 0.95,
+    "continuousConversation": false
+  },
+  "learning": {
+    "trackExperiences": true,
+    "autoGenerateRecommendations": true,
+    "maxExperienceRecords": 500
+  },
+  "updates": {
+    "enabled": true,
+    "githubRepo": "",
+    "checkOnStartup": false
+  }
+}

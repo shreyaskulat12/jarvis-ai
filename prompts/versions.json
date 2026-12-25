@@ -1,0 +1,29 @@
+{
+  "activeVersion": "v3",
+  "versions": [
+    {
+      "version": "v1",
+      "file": "jarvis-system.v1.md",
+      "createdAt": "2026-12-22T00:00:00.000Z",
+      "author": "system",
+      "note": "Initial JARVIS V3.0 MCP-first system prompt with prompt-injection defenses and truthfulness rules.",
+      "sha256": "a43bf159d049b5fe604b4f0ef56c3cfbc671c09d968a5774112072c6ddf468ab"
+    },
+    {
+      "version": "v2",
+      "file": "jarvis-system.v2.md",
+      "createdAt": "2026-12-22T10:25:00.000Z",
+      "author": "system",
+      "note": "Added bilingual English, Hindi (हिन्दी), and Hinglish understanding and response rules.",
+      "sha256": "840f1c96940c2babc9dbf64b8eceb27a8174072371c105e62095d2619281a4a4"
+    },
+    {
+      "version": "v3",
+      "file": "jarvis-system.v3.md",
+      "createdAt": "2026-12-25T06:12:00.000Z",
+      "author": "system",
+      "note": "JARVIS V6.0 three-layer computer operator prompt (MCP/API -> Native UIA -> Visual fallback) with mandatory verification rules.",
+      "sha256": "a88c6445f8a36d82d09a9a2fd7fc7854ac853229b763c73b8a40561e9ae799c5"
+    }
+  ]
+}

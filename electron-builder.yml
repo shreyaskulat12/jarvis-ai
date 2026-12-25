@@ -1,0 +1,45 @@
+appId: com.jarvis.ai.operator
+productName: JARVIS AI
+copyright: "Copyright © 2026 JARVIS AI"
+directories:
+  output: release
+  buildResources: assets
+# Keep unpacked so ELECTRON_RUN_AS_NODE child MCP servers, sql.js WASM, pdfjs-dist, and Playwright load reliably
+asar: false
+npmRebuild: false
+files:
+  - dist/**/*
+  - "!dist/tests/**/*"
+  - src/desktop/renderer/**/*
+  - config/**/*
+  - prompts/**/*
+  - assets/**/*
+  - package.json
+  - "!data/**/*"
+  - "!sandbox/**/*"
+  - "!tests/**/*"
+  - "!scripts/**/*"
+  - "!release/**/*"
+  - "!**/*.map"
+  - "!**/*.ts"
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: assets/icon.ico
+  artifactName: "JARVIS AI Setup.exe"
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: JARVIS AI
+  uninstallDisplayName: JARVIS AI
+  installerIcon: assets/icon.ico
+  uninstallerIcon: assets/icon.ico
+  installerHeaderIcon: assets/icon.ico
+  deleteAppDataOnUninstall: false
+  runAfterFinish: true

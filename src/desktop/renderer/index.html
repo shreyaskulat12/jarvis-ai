@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' data: blob:; connect-src 'self';">
+  <title>JARVIS V6.0 — Autonomous AI Computer Operator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="hud-shell">
+    <!-- TOP TELEMETRY & NAVIGATION HEADER -->
+    <header class="hud-header">
+      <div class="brand-cluster">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="28" height="28">
+            <circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 4"/>
+            <circle cx="18" cy="18" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="18" cy="18" r="3.5" fill="currentColor"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">J.A.R.V.I.S. <span class="version-pill">V6.0</span></div>
+          <div class="brand-sub">Autonomous AI Computer Operator · 3-Layer Control · MCP-First</div>
+        </div>
+      </div>
+
+      <nav class="hud-tabs" role="tablist" aria-label="Workspace sections">
+        <button type="button" class="hud-tab is-active" role="tab" aria-selected="true" data-tab="hud">COMMAND HUD</button>
+        <button type="button" class="hud-tab" role="tab" aria-selected="false" data-tab="mcp">
+          MCP ENGINE <span id="tab-mcp-badge" class="tab-badge">0</span>
+        </button>
+        <button type="button" class="hud-tab" role="tab" aria-selected="false" data-tab="learning">LEARNING</button>
+        <button type="button" class="hud-tab" role="tab" aria-selected="false" data-tab="security">
+          SECURITY <span id="tab-sec-badge" class="tab-badge tab-badge-warn" hidden>0</span>
+        </button>
+      </nav>
+
+      <div class="header-status">
+        <span id="hud-clock" class="hud-clock" aria-label="Current date and time">--:--</span>
+        <span id="mode-indicator" class="status-chip chip-muted">LOCAL OFFLINE</span>
+        <span id="net-indicator" class="status-chip chip-ok">NET ONLINE</span>
+        <button type="button" id="btn-top-settings" class="btn-mini" title="Open Settings &amp; Security">Settings</button>
+        <button type="button" id="btn-emergency-stop" class="btn-stop" title="Halt all active tasks and tool executions">
+          STOP
+        </button>
+        <div class="win-controls" aria-label="Window controls">
+          <button type="button" id="btn-win-min" class="win-btn" title="Minimize">−</button>
+          <button type="button" id="btn-win-max" class="win-btn" title="Maximize / Restore">□</button>
+          <button type="button" id="btn-win-close" class="win-btn win-btn-close" title="Close">×</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT VIEWS -->
+    <main class="hud-main">
+      <!-- ==================== TAB 1: GOLDEN HOLOGRAPHIC COMMAND HUD ==================== -->
+      <section id="view-hud" class="hud-view is-active" aria-label="JARVIS Holographic Command HUD">
+        <div class="hud-grid golden-grid">
+          <!-- LEFT PANEL: SYSTEM MONITOR & VOICE CONFIG -->
+          <aside class="hud-panel left-panel">
+            <div class="panel-header">
+              <h2>SYSTEM STATUS</h2>
+              <span id="tel-status-chip" class="status-chip chip-ok">NOMINAL</span>
+            </div>
+            <div class="telemetry-block">
+              <div class="gauge-row">
+                <div class="gauge-label"><span>CPU USAGE</span><span id="tel-cpu-val" class="mono">—%</span></div>
+                <div class="gauge-track"><div id="tel-cpu-bar" class="gauge-fill"></div></div>
+              </div>
+              <div class="gauge-row">
+                <div class="gauge-label"><span>RAM USAGE</span><span id="tel-mem-val" class="mono">— / — GB</span></div>
+                <div class="gauge-track"><div id="tel-mem-bar" class="gauge-fill"></div></div>
+              </div>
+              <div class="gauge-row">
+                <div class="gauge-label"><span>BATTERY</span><span id="tel-bat-val" class="mono">—</span></div>
+                <div class="gauge-track"><div id="tel-bat-bar" class="gauge-fill gauge-emerald"></div></div>
+              </div>
+              <div class="net-status-row">
+                <span class="muted">NETWORK</span>
+                <span id="tel-net-val" class="mono ok-text">ONLINE</span>
+              </div>
+              <div class="telemetry-meta mono-dim" id="tel-meta">Host telemetry initializing…</div>
+            </div>
+
+            <div class="panel-subhead">
+              <h3>VOICE &amp; AUDIO</h3>
+              <button type="button" id="btn-toggle-motion" class="btn-mini">Pause</button>
+            </div>
+            <div class="voice-settings-grid scroll-region">
+              <div class="voice-btn-row">
+                <button type="button" id="btn-wakeword" class="btn-ghost is-on">Wake: On</button>
+                <button type="button" id="btn-tts" class="btn-ghost is-on">TTS: On</button>
+                <button type="button" id="btn-test-voice" class="btn-mini" title="Preview selected human neural voice">Test Voice</button>
+              </div>
+              <select id="voice-profile-select" class="voice-lang-select compact-sel" aria-label="Human neural voice" title="Select human-like neural voice">
+                <option value="auto">Voice: Auto Human</option>
+                <option value="hi-IN-MadhurNeural">Madhur (Hindi Male)</option>
+                <option value="hi-IN-SwaraNeural">Swara (Hindi Female)</option>
+                <option value="en-GB-RyanNeural">Ryan (JARVIS UK Male)</option>
+                <option value="en-IN-PrabhatNeural">Prabhat (Indian EN Male)</option>
+                <option value="en-IN-NeerjaNeural">Neerja (Indian EN Female)</option>
+                <option value="mr-IN-ManoharNeural">Manohar (Marathi Male)</option>
+                <option value="mr-IN-AarohiNeural">Aarohi (Marathi Female)</option>
+                <option value="en-US-AndrewMultilingualNeural">Andrew (Multilingual)</option>
+              </select>
+              <select id="voice-lang-select" class="voice-lang-select compact-sel" aria-label="Mic input language" title="Microphone input language">
+                <option value="auto">Mic: Auto (EN/HI/MR)</option>
+                <option value="en-IN">Mic: English (IN)</option>
+                <option value="hi-IN">Mic: हिन्दी</option>
+                <option value="mr-IN">Mic: मराठी</option>
+                <option value="en-US">Mic: English (US)</option>
+              </select>
+              <select id="reply-lang-select" class="voice-lang-select compact-sel" aria-label="JARVIS reply language" title="JARVIS reply language">
+                <option value="auto">Reply: Auto</option>
+                <option value="hi">Reply: हिन्दी</option>
+                <option value="mr">Reply: मराठी</option>
+                <option value="hinglish">Reply: Hinglish</option>
+                <option value="en">Reply: English</option>
+              </select>
+              <select id="mic-sens-select" class="voice-lang-select compact-sel" aria-label="Microphone sensitivity" title="Wake-word microphone sensitivity">
+                <option value="low">Sens: Low</option>
+                <option value="normal">Sens: Normal</option>
+                <option value="high">Sens: High</option>
+              </select>
+              <select id="mic-device-select" class="voice-lang-select compact-sel" aria-label="Microphone input device" title="Select microphone input device">
+                <option value="">Mic: Default</option>
+              </select>
+              <div class="voice-btn-row">
+                <button type="button" id="btn-mic-settings" class="btn-mini">Mic Privacy</button>
+                <button type="button" id="btn-hindi-voice" class="btn-mini">Voice Pack</button>
+                <button type="button" id="btn-reset-chat" class="btn-mini">Reset Context</button>
+              </div>
+            </div>
+          </aside>
+
+          <!-- CENTER STAGE: HOLOGRAPHIC GOLDEN SPHERE + TRANSCRIPT -->
+          <section class="center-stage">
+            <div id="banner-offline" class="hud-notice notice-info" hidden>
+              <span><strong>Bring Your Own API Key (BYOK):</strong> Add your own <code>GEMINI_API_KEY</code> or <code>OPENAI_API_KEY</code> in <strong>Security → Secret Vault</strong> to activate AI &amp; voice. Usage is billed directly by your provider.</span>
+              <button type="button" id="btn-setup-byok" class="btn-primary btn-sm">Setup API Key</button>
+            </div>
+            <div id="banner-stop" class="hud-notice notice-danger" hidden>
+              <span><strong>EMERGENCY STOP ACTIVE.</strong> All task orchestration and MCP tool executions are halted.</span>
+              <button type="button" id="btn-reset-stop" class="btn-mini">Reset Safety Lock</button>
+            </div>
+            <div id="banner-captcha" class="hud-notice notice-warn" hidden>
+              <span id="captcha-banner-text"><strong>HUMAN VERIFICATION REQUIRED.</strong> Complete the CAPTCHA in Chrome, then resume your search.</span>
+              <div class="panel-actions">
+                <button type="button" id="btn-resume-captcha" class="btn-primary btn-sm">Resume Search</button>
+                <button type="button" id="btn-dismiss-captcha" class="btn-mini">Cancel</button>
+              </div>
+            </div>
+
+            <div class="core-hero">
+              <span class="reticle-corner rc-tl" aria-hidden="true"></span>
+              <span class="reticle-corner rc-tr" aria-hidden="true"></span>
+              <span class="reticle-corner rc-bl" aria-hidden="true"></span>
+              <span class="reticle-corner rc-br" aria-hidden="true"></span>
+
+              <div class="core-top-meta">
+                <span id="model-badge" class="status-chip chip-muted">gemini-3.5-flash-lite</span>
+              </div>
+
+              <canvas id="ai-core-canvas" width="420" height="420" aria-label="Animated golden holographic JARVIS AI sphere"></canvas>
+
+              <div class="core-state-readout">
+                <div id="core-state-label" class="core-state-label">JARVIS ONLINE</div>
+                <div id="core-task-sub" class="core-task-sub">MCP-First Holographic Operating System</div>
+              </div>
+            </div>
+
+            <div class="hud-panel transcript-panel">
+              <div class="panel-header">
+                <h2>COMMUNICATIONS &amp; TRANSCRIPT</h2>
+                <span class="mono-dim">Voice &amp; Text Live Log</span>
+              </div>
+              <div id="chat-messages" class="chat-messages scroll-region" role="log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <!-- RIGHT PANEL: MCP SERVERS, BROWSER, TASK PROGRESS -->
+          <aside class="hud-panel right-panel">
+            <div class="panel-header">
+              <h2>MCP CONNECTIONS</h2>
+              <button type="button" class="btn-mini" data-nav-tab="mcp">Manage</button>
+            </div>
+            <div id="hud-mcp-strip" class="mcp-mini-list"></div>
+
+            <div class="panel-subhead">
+              <h3>BROWSER &amp; ACTIVE TOOLS</h3>
+            </div>
+            <div id="hud-browser-status" class="browser-status-box">
+              <div class="exec-item-top"><span>Playwright Browser</span><span class="mono-dim">Checking…</span></div>
+            </div>
+
+            <div class="panel-subhead">
+              <h3>CURRENT TASK</h3>
+            </div>
+            <div id="active-task-bar" class="active-task-bar" hidden>
+              <div class="active-task-head">
+                <span id="active-task-title">Executing workflow…</span>
+                <div class="panel-actions">
+                  <button type="button" id="btn-pause-task" class="btn-mini">Pause</button>
+                  <button type="button" id="btn-cancel-task" class="btn-mini btn-warn">Cancel</button>
+                </div>
+              </div>
+              <div id="active-task-meta" class="mono-dim small"></div>
+              <div id="active-task-steps" class="task-steps"></div>
+            </div>
+            <div id="hud-idle-task" class="mono-dim small">No active operation running.</div>
+
+            <div class="panel-subhead">
+              <h3>RECENT EXECUTIONS</h3>
+            </div>
+            <div id="hud-tool-history" class="exec-list scroll-region"></div>
+
+            <div class="panel-subhead">
+              <h3>INSIGHTS &amp; ALERTS</h3>
+            </div>
+            <div id="hud-insights" class="insight-list scroll-region"></div>
+          </aside>
+
+          <!-- BOTTOM COMMAND & VOICE DOCK -->
+          <footer class="bottom-dock" aria-label="Voice and text command bar">
+            <div class="dock-wave-wrap">
+              <canvas id="waveform-canvas" width="164" height="28" aria-label="Live voice waveform"></canvas>
+              <span id="voice-status" class="voice-status-pill">INITIALIZING…</span>
+            </div>
+            <button type="button" id="btn-mic" class="btn-mic-dock" title="Speak now or interrupt speech">MIC</button>
+            <form id="command-form" class="command-form" autocomplete="off">
+              <input id="command-input" type="text" placeholder="Enter command (e.g. Jarvis, search Google for Python tutorials) or speak…" aria-label="Command input">
+              <button type="submit" id="btn-send-cmd" class="btn-primary">SEND</button>
+            </form>
+            <button type="button" id="btn-stop-exec" class="btn-stop" title="Stop current task or speech">STOP</button>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: MCP ENGINE ==================== -->
+      <section id="view-mcp" class="hud-view" aria-label="MCP Server Management Dashboard" hidden>
+        <div class="dashboard-toolbar">
+          <div>
+            <h2>AUTOMATIC MCP CONNECTION ENGINE</h2>
+            <p class="muted">Startup auto-connect, health monitoring, bounded exponential backoff, dynamic schema discovery, and zero auto-trust.</p>
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" id="btn-open-add-server" class="btn-primary">+ Add MCP Server</button>
+          </div>
+        </div>
+
+        <div id="mcp-summary-cards" class="summary-strip"></div>
+
+        <div id="mcp-server-grid" class="mcp-card-grid"></div>
+
+        <div class="hud-panel log-panel">
+          <div class="panel-header">
+            <h3>CONNECTION &amp; DISCOVERY LOGS</h3>
+            <span class="mono-dim">Live stream</span>
+          </div>
+          <div id="mcp-logs" class="log-stream scroll-region mono"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: LEARNING & SELF-IMPROVEMENT ==================== -->
+      <section id="view-learning" class="hud-view" aria-label="Experience Learning and Controlled Self-Improvement" hidden>
+        <div class="learning-grid">
+          <div class="hud-panel">
+            <div class="panel-header">
+              <h2>EXPERIENCE ANALYTICS</h2>
+              <button type="button" id="btn-refresh-recs" class="btn-mini">Analyze Now</button>
+            </div>
+            <div id="learning-metrics" class="summary-strip compact"></div>
+            <div class="panel-subhead"><h3>OPTIMIZATION RECOMMENDATIONS</h3></div>
+            <div id="learning-recs" class="stack-list scroll-region"></div>
+            <div class="panel-subhead"><h3>RECENT TASK EXPERIENCES &amp; FEEDBACK</h3></div>
+            <div id="learning-experiences" class="stack-list scroll-region"></div>
+          </div>
+
+          <div class="hud-panel">
+            <div class="panel-header">
+              <h2>CONTROLLED SELF-IMPROVEMENT</h2>
+              <div class="panel-actions">
+                <button type="button" id="btn-open-prompt-proposal" class="btn-mini">Propose Prompt</button>
+                <button type="button" id="btn-open-scaffold" class="btn-primary btn-sm">+ Custom MCP Scaffold</button>
+              </div>
+            </div>
+            <div class="hud-notice notice-info">
+              All production updates require sandbox testing and explicit user approval. Generated custom MCP servers are isolated in <code>sandbox/generated/</code>.
+            </div>
+            <div class="panel-subhead"><h3>PROMPT VERSIONS (ROLLBACK READY)</h3></div>
+            <div id="prompt-versions-list" class="stack-list"></div>
+            <div class="panel-subhead"><h3>IMPROVEMENT PROPOSALS</h3></div>
+            <div id="proposals-list" class="stack-list scroll-region"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: SECURITY & AUDIT ==================== -->
+      <section id="view-security" class="hud-view" aria-label="Security, Permissions, Credentials, and Audit Log" hidden>
+        <div class="security-grid">
+          <div class="hud-panel">
+            <div class="panel-header">
+              <h2>PENDING APPROVAL QUEUE</h2>
+              <button type="button" id="btn-sec-stop" class="btn-stop btn-sm">Emergency Stop</button>
+            </div>
+            <div id="sec-approvals" class="stack-list"></div>
+
+            <div class="panel-subhead"><h3>AI &amp; SECURITY POLICY</h3></div>
+            <div class="policy-form">
+              <label class="policy-row">
+                <span>AI Reasoning Provider</span>
+                <select id="cfg-provider">
+                  <option value="auto">Auto (Gemini / OpenAI)</option>
+                  <option value="gemini">Gemini (Google Gen AI)</option>
+                  <option value="openai-responses">OpenAI Responses API</option>
+                </select>
+              </label>
+              <label class="policy-row">
+                <span>Gemini Model</span>
+                <select id="cfg-gemini-model"></select>
+              </label>
+              <label class="policy-row">
+                <span>OpenAI Responses Model</span>
+                <select id="cfg-model"></select>
+              </label>
+              <label class="policy-row">
+                <span>Require Approval for HIGH-Risk Actions</span>
+                <input id="cfg-req-high" type="checkbox">
+              </label>
+              <label class="policy-row">
+                <span>Require Approval for MODERATE-Risk Actions</span>
+                <input id="cfg-req-mod" type="checkbox">
+              </label>
+              <label class="policy-row">
+                <span>Treat Tool Descriptions &amp; Outputs as Untrusted</span>
+                <input id="cfg-untrusted" type="checkbox">
+              </label>
+              <label class="policy-row">
+                <span>Responses Remote HTTPS MCP Pass-Through</span>
+                <input id="cfg-remote-mcp" type="checkbox">
+              </label>
+              <label class="policy-row">
+                <span>Auto-Start JARVIS with Windows</span>
+                <input id="cfg-autostart" type="checkbox">
+              </label>
+              <label class="policy-row">
+                <span>GitHub Updates Repo (owner/repo)</span>
+                <input id="cfg-updates-repo" type="text" placeholder="username/jarvis-ai">
+              </label>
+              <div class="panel-actions">
+                <button type="button" id="btn-save-policy" class="btn-primary btn-sm">Save Policy</button>
+                <button type="button" id="btn-check-updates" class="btn-mini">Check for Updates</button>
+              </div>
+              <div id="updates-status-text" class="mono-dim small">Installed version: v6.0.0</div>
+            </div>
+          </div>
+
+          <div class="hud-panel">
+            <div class="panel-header">
+              <h2>SECRET VAULT (BYOK · CREDENTIAL MANAGER)</h2>
+              <button type="button" id="btn-open-secret-modal" class="btn-primary btn-sm">+ Set Secret</button>
+            </div>
+            <p class="muted small">You supply your own API keys (Google Gemini or OpenAI). All API usage is billed directly by your provider. Keys are stored in Windows Credential Manager (never in plain-text config, logs, or UI).</p>
+            <div id="sec-secrets" class="stack-list"></div>
+
+            <div class="panel-subhead">
+              <h3>TAMPER-EVIDENT AUDIT LOG</h3>
+              <span id="audit-integrity-badge" class="status-chip chip-ok">CHAIN VALID</span>
+            </div>
+            <div id="sec-audit-log" class="log-stream scroll-region mono"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== NATIVE <dialog> MODALS ==================== -->
+
+  <!-- Add MCP Server Modal -->
+  <dialog id="dlg-add-server" closedby="closerequest" aria-labelledby="dlg-add-title">
+    <h1 id="dlg-add-title">Register MCP Server</h1>
+    <p class="muted small">New external servers start as <strong>pending_review</strong> and disabled. They are never auto-trusted or auto-connected until approved.</p>
+    <form id="form-add-server" class="modal-form">
+      <div class="form-grid-2">
+        <label>Server ID <input name="id" required pattern="[a-zA-Z0-9_-]+" placeholder="smart-home"></label>
+        <label>Display Name <input name="name" required placeholder="Smart Home MCP"></label>
+      </div>
+      <label>Description <input name="description" placeholder="Controls authorized smart-home devices"></label>
+      <div class="form-grid-2">
+        <label>Transport
+          <select name="transport" id="add-srv-transport">
+            <option value="streamable_http">Streamable HTTP (Remote / HTTPS)</option>
+            <option value="stdio">STDIO (Local Command)</option>
+          </select>
+        </label>
+        <label>Permission Scope
+          <select name="permissionLevel">
+            <option value="read_only">read_only (LOW max)</option>
+            <option value="restricted">restricted (MODERATE max)</option>
+            <option value="standard">standard (HIGH approval-gated)</option>
+          </select>
+        </label>
+      </div>
+      <label id="add-srv-url-wrap">Endpoint URL (HTTPS or localhost) <input name="url" placeholder="https://your-server.example/mcp"></label>
+      <div id="add-srv-stdio-wrap" class="form-grid-2" hidden>
+        <label>Command <input name="command" placeholder="node"></label>
+        <label>Args (space separated) <input name="args" placeholder="sandbox/generated/my-server.js"></label>
+      </div>
+      <div class="form-grid-2">
+        <label>Auth Type
+          <select name="authType">
+            <option value="none">None</option>
+            <option value="bearer_secret">Bearer Secret (Credential Manager)</option>
+            <option value="api_key_header">API Key Header</option>
+          </select>
+        </label>
+        <label>Secret Name (ref only, NOT value) <input name="secretName" placeholder="SMART_HOME_TOKEN"></label>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" data-close-dialog="dlg-add-server" autofocus>Cancel</button>
+        <button type="submit" class="btn-primary">Register &amp; Run Trust Check</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Inspect Tools / Resources / Prompts Modal -->
+  <dialog id="dlg-inspect-server" closedby="any" aria-labelledby="dlg-inspect-title" class="dialog-wide">
+    <div class="modal-head">
+      <h1 id="dlg-inspect-title">Inspect Server</h1>
+      <button type="button" class="btn-mini" data-close-dialog="dlg-inspect-server" autofocus>Close</button>
+    </div>
+    <div id="dlg-inspect-body" class="scroll-region modal-body"></div>
+  </dialog>
+
+  <!-- Review Permissions & Trust Modal -->
+  <dialog id="dlg-permissions" closedby="closerequest" aria-labelledby="dlg-perm-title">
+    <h1 id="dlg-perm-title">Permissions &amp; Trust Review</h1>
+    <div id="dlg-perm-trust" class="trust-box"></div>
+    <form id="form-permissions" class="modal-form">
+      <input type="hidden" name="serverId">
+      <div class="form-grid-2">
+        <label>Permission Level
+          <select name="permissionLevel">
+            <option value="read_only">read_only</option>
+            <option value="restricted">restricted</option>
+            <option value="standard">standard</option>
+            <option value="elevated">elevated</option>
+          </select>
+        </label>
+        <label>Max Allowed Risk
+          <select name="maxAllowedRisk">
+            <option value="low">low</option>
+            <option value="moderate">moderate</option>
+            <option value="high">high</option>
+          </select>
+        </label>
+      </div>
+      <label>Allowed Tools (comma-separated, or *) <input name="allowedTools" value="*"></label>
+      <label>Denied Tools (comma-separated) <input name="deniedTools" placeholder="delete_file, close_app"></label>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" data-close-dialog="dlg-permissions" autofocus>Cancel</button>
+        <button type="button" id="btn-approve-trust" class="btn-warn" hidden>Approve Trust &amp; Enable</button>
+        <button type="submit" class="btn-primary">Save Permissions</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Set Secret Modal -->
+  <dialog id="dlg-secret" closedby="closerequest" aria-labelledby="dlg-secret-title">
+    <h1 id="dlg-secret-title">Store Secret Securely</h1>
+    <p class="muted small">Stored in Windows Credential Manager via stdin (never written to plain-text JSON or logged).</p>
+    <form id="form-secret" class="modal-form">
+      <label>Secret Name
+        <input name="name" required placeholder="OPENAI_API_KEY" list="secret-key-suggestions">
+        <datalist id="secret-key-suggestions">
+          <option value="GEMINI_API_KEY"></option>
+          <option value="OPENAI_API_KEY"></option>
+          <option value="GITHUB_TOKEN"></option>
+          <option value="EMAIL_MCP_TOKEN"></option>
+          <option value="CALENDAR_MCP_TOKEN"></option>
+        </datalist>
+      </label>
+      <label>Secret Value <input name="value" type="password" required autocomplete="new-password" placeholder="Paste key or token"></label>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" data-close-dialog="dlg-secret" autofocus>Cancel</button>
+        <button type="submit" class="btn-primary">Save to Vault</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Custom MCP Scaffold Modal -->
+  <dialog id="dlg-scaffold" closedby="closerequest" aria-labelledby="dlg-scaffold-title">
+    <h1 id="dlg-scaffold-title">Generate Custom MCP Server Scaffold</h1>
+    <p class="muted small">Creates an isolated TypeScript MCP server in <code>sandbox/generated/</code> using the official MCP SDK. Does not alter production code.</p>
+    <form id="form-scaffold" class="modal-form">
+      <label>Server ID <input name="serverId" required pattern="[a-zA-Z0-9_-]+" placeholder="iot-lights"></label>
+      <label>Server Name <input name="serverName" required placeholder="IoT Lights MCP"></label>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" data-close-dialog="dlg-scaffold" autofocus>Cancel</button>
+        <button type="submit" class="btn-primary">Generate in Sandbox</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Prompt Proposal Modal -->
+  <dialog id="dlg-prompt-proposal" closedby="closerequest" aria-labelledby="dlg-pp-title" class="dialog-wide">
+    <h1 id="dlg-pp-title">Propose System Prompt Update</h1>
+    <form id="form-prompt-proposal" class="modal-form">
+      <label>Title <input name="title" required placeholder="Tighten response conciseness"></label>
+      <label>Description <input name="description" required placeholder="Incorporate user feedback about shorter bullet summaries"></label>
+      <label>Proposed Prompt Content <textarea name="newPromptContent" rows="12" required></textarea></label>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" data-close-dialog="dlg-prompt-proposal" autofocus>Cancel</button>
+        <button type="submit" class="btn-primary">Create Draft Proposal</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Feedback Correction Modal -->
+  <dialog id="dlg-feedback" closedby="closerequest" aria-labelledby="dlg-fb-title">
+    <h1 id="dlg-fb-title">Provide Learning Feedback</h1>
+    <form id="form-feedback" class="modal-form">
+      <input type="hidden" name="experienceId">
+      <label>Feedback Type
+        <select name="rating">
+          <option value="correction">Correction (classify preference / knowledge / tool)</option>
+          <option value="positive">Positive (worked well)</option>
+          <option value="negative">Negative (issue encountered)</option>
+        </select>
+      </label>
+      <label>Comment / Correction Details <textarea name="comment" rows="4" required placeholder="e.g. Always keep CPU summaries concise in bullets"></textarea></label>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" data-close-dialog="dlg-feedback" autofocus>Cancel</button>
+        <button type="submit" class="btn-primary">Record Feedback</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- High-Risk Approval Modal -->
+  <dialog id="dlg-approval" closedby="none" aria-labelledby="dlg-approval-title">
+    <h1 id="dlg-approval-title" class="danger-text">Approval Required</h1>
+    <div id="dlg-approval-body" class="trust-box"></div>
+    <div class="modal-actions">
+      <button type="button" id="btn-deny-approval" class="btn-ghost" autofocus>Deny Action</button>
+      <button type="button" id="btn-confirm-approval" class="btn-danger">Approve &amp; Execute</button>
+    </div>
+  </dialog>
+
+  <!-- Update Available Approval Modal -->
+  <dialog id="dlg-update" closedby="closerequest" aria-labelledby="dlg-update-title">
+    <h1 id="dlg-update-title">Update Available</h1>
+    <div id="dlg-update-body" class="trust-box"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-ghost" data-close-dialog="dlg-update" autofocus>Later</button>
+      <button type="button" id="btn-approve-update" class="btn-primary">Open Verified GitHub Release</button>
+    </div>
+  </dialog>
+
+  <!-- Toast notifications popover -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
