@@ -13,11 +13,27 @@ describe('Real STDIO MCP Ecosystem Integration', { timeout: 60000 }, () => {
   });
 
   it('auto-connects all 6 built-in trusted MCP servers and keeps unconfigured servers offline', async () => {
+    const repoRegistryFile = path.resolve(runtime.paths.root, 'config', 'mcp-registry.json');
+    const repoRegistryBefore = fs.readFileSync(repoRegistryFile, 'utf8');
+    const repoParsedBefore = JSON.parse(repoRegistryBefore) as { servers: Array<{ lastConnectedAt: string | null }> };
+    assert.ok(repoParsedBefore.servers.every((s) => s.lastConnectedAt === null));
+
     await runtime.start({ enableTelemetryLoop: false });
     const statuses = runtime.host.getStatuses();
     const connectedIds = statuses.filter((s) => s.state === 'connected').map((s) => s.id).sort();
 
     assert.deepEqual(connectedIds, ['browser', 'database', 'developer', 'files', 'memory', 'screen', 'terminal', 'windows']);
+
+    // Tracked default config/mcp-registry.json MUST stay byte-for-byte unchanged after real MCP connections!
+    assert.equal(fs.readFileSync(repoRegistryFile, 'utf8'), repoRegistryBefore);
+    // Runtime timestamps MUST live in user-data mcp-state.json!
+    assert.equal(fs.existsSync(runtime.paths.mcpStateFile), true);
+    const stateJson = JSON.parse(fs.readFileSync(runtime.paths.mcpStateFile, 'utf8')) as {
+      servers: Record<string, { lastConnectedAt: string | null }>;
+    };
+    for (const id of connectedIds) {
+      assert.ok(stateJson.servers[id]?.lastConnectedAt, `Expected timestamp in mcp-state.json for ${id}`);
+    }
 
     const email = statuses.find((s) => s.id === 'email');
     const calendar = statuses.find((s) => s.id === 'calendar');

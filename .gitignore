@@ -10,6 +10,9 @@ sandbox/generated/
 release/
 sandbox/browser-profile/
 sandbox/screenshots/
+config/*.local.json
+config/mcp-state.json
+config/jarvis-config.json
 
 # Dependencies
 node_modules/

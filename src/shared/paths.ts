@@ -19,12 +19,22 @@ export function resolveProjectRoot(): string {
   return process.cwd();
 }
 
+export function resolveDefaultUserDataRoot(): string {
+  if (process.platform === 'win32') {
+    const appData = process.env.APPDATA || path.join(os.homedir(), 'AppData', 'Roaming');
+    return path.join(appData, 'JARVIS AI');
+  }
+  const xdg = process.env.XDG_CONFIG_HOME || path.join(os.homedir(), '.config');
+  return path.join(xdg, 'JARVIS AI');
+}
+
 export interface JarvisPaths {
   root: string;
   dataRoot: string;
   configDir: string;
   configFile: string;
   registryFile: string;
+  mcpStateFile: string;
   promptsDir: string;
   promptVersionsFile: string;
   dataDir: string;
@@ -39,30 +49,48 @@ export interface JarvisPaths {
   generatedServersDir: string;
 }
 
-function copyDirIfMissing(srcDir: string, dstDir: string): void {
+function copyDirIfMissing(
+  srcDir: string,
+  dstDir: string,
+  skipFile?: (fileName: string, fullSrcPath: string) => boolean
+): void {
   if (!fs.existsSync(srcDir)) return;
   ensureDir(dstDir);
   for (const entry of fs.readdirSync(srcDir, { withFileTypes: true })) {
     const s = path.join(srcDir, entry.name);
     const d = path.join(dstDir, entry.name);
     if (entry.isDirectory()) {
-      copyDirIfMissing(s, d);
-    } else if (!fs.existsSync(d)) {
+      copyDirIfMissing(s, d, skipFile);
+    } else if (!skipFile?.(entry.name, s) && !fs.existsSync(d)) {
       fs.copyFileSync(s, d);
     }
   }
 }
 
 /**
- * Seeds writable user-data directory (%APPDATA%\JARVIS AI in packaged builds) with
- * default config and prompt files without ever overwriting existing user settings/data.
+ * Seeds writable per-user data directory (%APPDATA%\JARVIS AI) with default config,
+ * prompts, and optional legacy repo-local data files WITHOUT ever overwriting existing user settings/data.
  */
 export function seedUserDataIfNeeded(appRoot: string, dataRoot: string): void {
   if (path.resolve(appRoot) === path.resolve(dataRoot)) return;
   ensureDir(dataRoot);
-  copyDirIfMissing(path.join(appRoot, 'config'), path.join(dataRoot, 'config'));
+  copyDirIfMissing(
+    path.join(appRoot, 'config'),
+    path.join(dataRoot, 'config'),
+    (name, src) => name.endsWith('.example.json') || name === 'jarvis-config.json' || fs.statSync(src).size === 0
+  );
   copyDirIfMissing(path.join(appRoot, 'prompts'), path.join(dataRoot, 'prompts'));
-  ensureDir(path.join(dataRoot, 'data'));
+  // Migrate existing local repo data (memory, SQLite DB, experiences, proposals, conversations) safely once
+  const legacyDataDir = path.join(appRoot, 'data');
+  const targetDataDir = path.join(dataRoot, 'data');
+  ensureDir(targetDataDir);
+  if (fs.existsSync(legacyDataDir)) {
+    copyDirIfMissing(
+      legacyDataDir,
+      targetDataDir,
+      (name) => name.endsWith('.tmp')
+    );
+  }
   ensureDir(path.join(dataRoot, 'sandbox'));
 }
 
@@ -72,7 +100,9 @@ export function getJarvisPaths(customRoot?: string, customDataRoot?: string): Ja
     ? path.resolve(customDataRoot)
     : process.env.JARVIS_USER_DATA
       ? path.resolve(process.env.JARVIS_USER_DATA)
-      : root;
+      : customRoot
+        ? root
+        : resolveDefaultUserDataRoot();
 
   if (path.resolve(root) !== path.resolve(dataRoot)) {
     seedUserDataIfNeeded(root, dataRoot);
@@ -88,6 +118,7 @@ export function getJarvisPaths(customRoot?: string, customDataRoot?: string): Ja
     configDir,
     configFile: path.join(configDir, 'jarvis.config.json'),
     registryFile: path.join(configDir, 'mcp-registry.json'),
+    mcpStateFile: path.join(dataDir, 'mcp-state.json'),
     promptsDir,
     promptVersionsFile: path.join(promptsDir, 'versions.json'),
     dataDir,

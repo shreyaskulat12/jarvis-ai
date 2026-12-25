@@ -47,7 +47,9 @@ export class McpHost extends EventEmitter {
 
   constructor(deps: {
     projectRoot: string;
+    dataRoot?: string;
     registryFile: string;
+    stateFile?: string;
     config: JarvisConfig;
     secretStore: SecretStore;
     permissionManager: PermissionManager;
@@ -61,9 +63,10 @@ export class McpHost extends EventEmitter {
     this.permissionManager = deps.permissionManager;
     this.auditLog = deps.auditLog;
     this.logger = deps.logger;
-    this.registry = new McpRegistry(deps.registryFile);
+    this.registry = new McpRegistry(deps.registryFile, deps.stateFile);
     this.connections = new McpConnectionManager({
       projectRoot: deps.projectRoot,
+      dataRoot: deps.dataRoot,
       config: deps.config,
       registry: this.registry,
       secretStore: deps.secretStore,

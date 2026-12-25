@@ -8,6 +8,11 @@ interface RegistryFileSchema {
   servers: McpServerConfig[];
 }
 
+interface RuntimeStateFileSchema {
+  schemaVersion: string;
+  servers: Record<string, { lastConnectedAt: string | null }>;
+}
+
 export interface AddServerInput {
   id: string;
   name: string;
@@ -30,13 +35,31 @@ export interface AddServerInput {
 
 export class McpRegistry extends EventEmitter {
   private readonly filePath: string;
+  private readonly stateFilePath: string;
   private servers = new Map<string, McpServerConfig>();
+  private runtimeState = new Map<string, { lastConnectedAt: string | null }>();
   private schemaVersion = '3.0.0';
 
-  constructor(filePath: string) {
+  constructor(filePath: string, stateFilePath?: string) {
     super();
     this.filePath = filePath;
+    // Never allow runtime connection timestamps to be written back into mcp-registry.json
+    this.stateFilePath =
+      stateFilePath ??
+      `${filePath.replace(/\.json$/i, '')}.state.json`;
     this.load();
+  }
+
+  private saveState(): void {
+    const serversObj: Record<string, { lastConnectedAt: string | null }> = {};
+    for (const [id, st] of this.runtimeState.entries()) {
+      serversObj[id] = { lastConnectedAt: st.lastConnectedAt };
+    }
+    const payload: RuntimeStateFileSchema = {
+      schemaVersion: '1.0.0',
+      servers: serversObj,
+    };
+    atomicWriteJson(this.stateFilePath, payload);
   }
 
   load(): McpServerConfig[] {
@@ -46,10 +69,38 @@ export class McpRegistry extends EventEmitter {
     });
     this.schemaVersion = parsed.schemaVersion || '3.0.0';
     this.servers.clear();
+    this.runtimeState.clear();
+
+    if (this.stateFilePath) {
+      const stateParsed = readJsonFile<RuntimeStateFileSchema>(this.stateFilePath, {
+        schemaVersion: '1.0.0',
+        servers: {},
+      });
+      for (const [id, st] of Object.entries(stateParsed.servers ?? {})) {
+        if (st && typeof st.lastConnectedAt === 'string') {
+          this.runtimeState.set(id, { lastConnectedAt: st.lastConnectedAt });
+        }
+      }
+    }
+
+    let migratedLegacyTimestamp = false;
     for (const s of parsed.servers ?? []) {
       if (s && s.id) {
-        this.servers.set(s.id, this.normalizeServer(s));
+        const norm = this.normalizeServer(s);
+        if (this.stateFilePath) {
+          const stateTs = this.runtimeState.get(s.id)?.lastConnectedAt ?? null;
+          if (!stateTs && norm.lastConnectedAt) {
+            // Safely migrate legacy lastConnectedAt from older mcp-registry.json into mcp-state.json
+            this.runtimeState.set(s.id, { lastConnectedAt: norm.lastConnectedAt });
+            migratedLegacyTimestamp = true;
+          }
+          norm.lastConnectedAt = this.runtimeState.get(s.id)?.lastConnectedAt ?? null;
+        }
+        this.servers.set(s.id, norm);
       }
+    }
+    if (migratedLegacyTimestamp) {
+      this.saveState();
     }
     return this.list();
   }
@@ -71,9 +122,14 @@ export class McpRegistry extends EventEmitter {
   }
 
   save(): void {
+    const servers = Array.from(this.servers.values()).map((s) => ({
+      ...s,
+      // Runtime timestamps always live in stateFilePath, never in static registry config
+      lastConnectedAt: null,
+    }));
     const payload: RegistryFileSchema = {
       schemaVersion: this.schemaVersion,
-      servers: Array.from(this.servers.values()),
+      servers,
     };
     atomicWriteJson(this.filePath, payload);
   }
@@ -221,16 +277,20 @@ export class McpRegistry extends EventEmitter {
   markConnected(id: string): void {
     const existing = this.servers.get(id);
     if (!existing) return;
-    existing.lastConnectedAt = new Date().toISOString();
+    const now = new Date().toISOString();
+    existing.lastConnectedAt = now;
     this.servers.set(id, existing);
-    this.save();
+    this.runtimeState.set(id, { lastConnectedAt: now });
+    this.saveState();
   }
 
   remove(id: string): boolean {
     const existing = this.servers.get(id);
     if (!existing) return false;
     this.servers.delete(id);
+    this.runtimeState.delete(id);
     this.save();
+    this.saveState();
     this.emit('changed', { action: 'remove', serverId: id });
     return true;
   }

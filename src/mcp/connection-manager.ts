@@ -110,6 +110,7 @@ function withTimeout<T>(promise: Promise<T>, timeoutMs: number, label: string): 
 
 export class McpConnectionManager extends EventEmitter {
   private readonly projectRoot: string;
+  private readonly dataRoot: string;
   private readonly registry: McpRegistry;
   private readonly secretStore: SecretStore;
   private readonly permissionManager: PermissionManager;
@@ -123,6 +124,7 @@ export class McpConnectionManager extends EventEmitter {
 
   constructor(deps: {
     projectRoot: string;
+    dataRoot?: string;
     config: JarvisConfig;
     registry: McpRegistry;
     secretStore: SecretStore;
@@ -132,6 +134,7 @@ export class McpConnectionManager extends EventEmitter {
   }) {
     super();
     this.projectRoot = deps.projectRoot;
+    this.dataRoot = deps.dataRoot ?? deps.projectRoot;
     this.config = deps.config;
     this.registry = deps.registry;
     this.secretStore = deps.secretStore;
@@ -495,7 +498,7 @@ export class McpConnectionManager extends EventEmitter {
 
       const userDataRoot = process.env.JARVIS_USER_DATA
         ? path.resolve(process.env.JARVIS_USER_DATA)
-        : this.projectRoot;
+        : this.dataRoot;
       const approvedFileRoots = resolveApprovedRoots(userDataRoot, this.config.security.approvedFileRoots);
       const approvedDevRoots = resolveApprovedRoots(userDataRoot, this.config.security.approvedDevRoots);
 

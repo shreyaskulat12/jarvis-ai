@@ -28,7 +28,7 @@
       "deniedTools": [],
       "healthCheckIntervalMs": 30000,
       "autoReconnect": true,
-      "lastConnectedAt": "2026-12-25T09:03:09.257Z",
+      "lastConnectedAt": null,
       "trustedAt": "2026-12-22T00:00:00.000Z",
       "trustedBy": "built-in-manifest"
     },
@@ -59,7 +59,7 @@
       "deniedTools": [],
       "healthCheckIntervalMs": 30000,
       "autoReconnect": true,
-      "lastConnectedAt": "2026-12-25T09:03:10.053Z",
+      "lastConnectedAt": null,
       "trustedAt": "2026-12-22T00:00:00.000Z",
       "trustedBy": "built-in-manifest"
     },
@@ -90,7 +90,7 @@
       "deniedTools": [],
       "healthCheckIntervalMs": 45000,
       "autoReconnect": true,
-      "lastConnectedAt": "2026-12-25T09:03:10.063Z",
+      "lastConnectedAt": null,
       "trustedAt": "2026-12-22T00:00:00.000Z",
       "trustedBy": "built-in-manifest"
     },
@@ -123,7 +123,7 @@
       "deniedTools": [],
       "healthCheckIntervalMs": 30000,
       "autoReconnect": true,
-      "lastConnectedAt": "2026-12-25T09:03:09.352Z",
+      "lastConnectedAt": null,
       "trustedAt": "2026-12-22T00:00:00.000Z",
       "trustedBy": "built-in-manifest"
     },
@@ -154,7 +154,7 @@
       "deniedTools": [],
       "healthCheckIntervalMs": 30000,
       "autoReconnect": true,
-      "lastConnectedAt": "2026-12-25T09:03:09.022Z",
+      "lastConnectedAt": null,
       "trustedAt": "2026-12-22T00:00:00.000Z",
       "trustedBy": "built-in-manifest"
     },
@@ -185,7 +185,7 @@
       "deniedTools": [],
       "healthCheckIntervalMs": 30000,
       "autoReconnect": true,
-      "lastConnectedAt": "2026-12-25T09:03:09.085Z",
+      "lastConnectedAt": null,
       "trustedAt": "2026-12-22T00:00:00.000Z",
       "trustedBy": "built-in-manifest"
     },
@@ -216,7 +216,7 @@
       "deniedTools": [],
       "healthCheckIntervalMs": 45000,
       "autoReconnect": true,
-      "lastConnectedAt": "2026-12-25T09:03:09.276Z",
+      "lastConnectedAt": null,
       "trustedAt": "2026-12-22T00:00:00.000Z",
       "trustedBy": "built-in-manifest"
     },
@@ -247,7 +247,7 @@
       "deniedTools": [],
       "healthCheckIntervalMs": 45000,
       "autoReconnect": true,
-      "lastConnectedAt": "2026-12-25T09:03:09.379Z",
+      "lastConnectedAt": null,
       "trustedAt": "2026-12-22T00:00:00.000Z",
       "trustedBy": "built-in-manifest"
     },

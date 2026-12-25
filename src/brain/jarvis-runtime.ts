@@ -101,7 +101,9 @@ export class JarvisRuntime extends EventEmitter {
     this.permissionManager = new PermissionManager(this.config, this.auditLog);
     this.host = new McpHost({
       projectRoot: this.paths.root,
+      dataRoot: this.paths.dataRoot,
       registryFile: this.paths.registryFile,
+      stateFile: this.paths.mcpStateFile,
       config: this.config,
       secretStore: this.secretStore,
       permissionManager: this.permissionManager,
@@ -228,6 +230,12 @@ export class JarvisRuntime extends EventEmitter {
       security: { ...this.config.security, ...(patch.security ?? {}) },
       voice: { ...this.config.voice, ...(patch.voice ?? {}) },
       learning: { ...this.config.learning, ...(patch.learning ?? {}) },
+      updates: {
+        enabled: this.config.updates?.enabled ?? true,
+        githubRepo: this.config.updates?.githubRepo ?? '',
+        checkOnStartup: this.config.updates?.checkOnStartup ?? false,
+        ...(patch.updates ?? {}),
+      },
     };
     atomicWriteJson(this.paths.configFile, this.config);
     this.host.updateConfig(this.config);
