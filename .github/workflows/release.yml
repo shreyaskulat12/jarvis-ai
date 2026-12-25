@@ -31,12 +31,14 @@ jobs:
           node --check src/desktop/renderer/app.js
           node --check src/desktop/renderer/jarvis-core.js
 
-      - name: Build Windows NSIS installer
+      - name: Build Windows installer
         env:
           # Optional code signing secrets (add in GitHub Repo Settings -> Secrets -> Actions)
           CSC_LINK: ${{ secrets.CSC_LINK }}
           CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
-        run: npm run build:win
+        run: |
+          npm run build
+          npx electron-builder --win nsis --publish never
 
       - name: Generate SHA-256 checksums
         shell: pwsh
