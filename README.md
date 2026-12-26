@@ -2,6 +2,16 @@
 
 JARVIS V6.0 is an MCP-first autonomous AI computer operator for Windows featuring a **Three-Layer Computer Control Engine**, **Universal Windows Application Registry**, **DPI-aware UI Automation**, **Visual Computer-Use Fallback (Gemini Vision)**, **Persistent Playwright Browser Intelligence**, **Structured Task Planning & Real Verification**, **Voice-First Bilingual/Trilingual HUD** (English, Hindi, Marathi), **Experience Learning**, **Controlled Self-Improvement**, and **Windows Auto-Startup**.
 
+## 🌐 Official Website
+
+**Explore J.A.R.V.I.S AI:** https://shreyaskulat05.xyz/
+
+Meet J.A.R.V.I.S AI — an intelligent Windows desktop assistant designed to automate everyday computer tasks using AI, voice commands, and MCP-powered tools.
+
+- 🌍 Official Website: https://shreyaskulat05.xyz/
+- 💻 GitHub Repository: https://github.com/shreyaskulat12/jarvis-ai
+- 📥 Download: Visit the official website for project information and download availability.
+
 ## Three-Layer Control Priority
 
 1. **MCP & Application APIs first** (`browser_*` semantic Playwright tools, `files_*`, `terminal_*`, `developer_*`, `database_*`, `memory_*`).
