@@ -40,6 +40,8 @@ jobs:
           test -f website/styles.css
           test -f website/site.js
           test -f website/assets/icon.png
+          test -f website/sitemap.xml
+          test -f website/robots.txt
           echo "Pages base_url=${{ steps.pages.outputs.base_url }}"
           echo "Pages base_path=${{ steps.pages.outputs.base_path }}"
 
